@@ -1,0 +1,58 @@
+---
+import { routes } from '../data/site';
+---
+<figure class="board signal-board" data-board>
+  <div class="board-heading mono">
+    <span><span class="pin" aria-hidden="true"></span> Signal processor</span>
+    <div class="processor-tools">
+      <button class="motion-toggle mono" type="button" data-explode aria-pressed="false" hidden>Explode</button>
+      <button class="motion-toggle mono" type="button" data-motion-toggle aria-label="Pause motion" hidden>Pause</button>
+    </div>
+  </div>
+  <div class="board-view" aria-hidden="true">
+    <svg class="signal-grid" viewBox="0 0 720 560" preserveAspectRatio="none" fill="none">
+      <defs>
+        <pattern id="signal-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M24 0H0V24" stroke="currentColor" stroke-opacity=".22" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="720" height="560" fill="url(#signal-grid)" />
+      <path d="M18 66V28H68M652 28H702V66M18 494V532H68M652 532H702V494" stroke="currentColor" />
+      <path d="M360 27v16m-8-8h16M360 517v16m-8-8h16M18 271v18m-9-9h18M702 271v18m-9-9h18" stroke="currentColor" stroke-opacity=".65" />
+      <path class="signal-guide" data-guide="0" pathLength="1" d="M18 413h76l70-70h90l65-65h101l128-128h154" />
+      <path class="signal-guide" data-guide="1" pathLength="1" d="M18 265h130l57-57h100l72 72h100l92 92h133" />
+      <path class="signal-guide" data-guide="2" pathLength="1" d="M18 148h132l71 71h116l92 92h77l116 116h80" />
+    </svg>
+    {routes.map((route, index) => (
+      <img
+        data-trace={index}
+        class:list={['board-trace', { 'is-active': index === 0 }]}
+        src={`/media/processor-${index}.webp`}
+        width="840"
+        height="654"
+        alt=""
+        fetchpriority={index === 0 ? 'high' : 'low'}
+        loading={index === 0 ? 'eager' : 'lazy'}
+        data-color={route.color}
+      />
+    ))}
+    <canvas class="processor-canvas"></canvas>
+    <span class="processor-label mono">AK / PCB</span>
+  </div>
+  <figcaption class="board-controls">
+    <div class="route-picker" role="group" aria-label="Choose a project route" hidden>
+      {routes.map((route, index) => (
+        <button data-route={index} type="button" aria-pressed={index === 0 ? 'true' : 'false'}><span>{route.label}</span></button>
+      ))}
+    </div>
+    {routes.map((route, index) => (
+      <a class="route-link text-link mono" data-route-link={index} href={`/work/${route.project.slug}/`} hidden={index !== 0}>
+        {route.project.title} <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </figcaption>
+</figure>
+<script>
+  import { onPage } from '../motion/home';
+  onPage();
+</script>

@@ -1,0 +1,147 @@
+.hero.signal-hero {
+  --signal: #ff9468;
+  isolation: isolate;
+  position: relative;
+  gap: 0;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  padding-top: clamp(32px, 4.7vw, 72px);
+}
+
+.hero.signal-hero .hero-content {
+  z-index: 2;
+  position: relative;
+}
+
+.hero.signal-hero h1 {
+  font-size: clamp(3.7rem, 6.32vw, 7.75rem);
+  line-height: .94;
+  margin-block: 22px 27px;
+}
+
+.signal-hero .intro-mask {
+  display: block;
+  overflow: clip;
+  margin-inline: -.045em -.1em;
+  padding-inline: .045em .1em;
+  padding-bottom: .085em;
+  margin-bottom: -.085em;
+}
+
+.signal-hero [data-intro-line] { display: block; }
+.hero.signal-hero .hero-baseline { margin-top: clamp(21px, 3vw, 56px); }
+
+.board.signal-board {
+  --signal: #ff9468;
+  position: relative;
+  border-color: #38534b;
+  background: #14221f;
+  box-shadow: 0 24px 60px #060f0d36;
+}
+
+.signal-board .board-heading,
+.signal-board .board-controls {
+  min-height: 50px;
+  padding-inline: clamp(11px, 1.4vw, 20px);
+}
+
+.signal-board .board-heading { color: #bbd1c5; white-space: nowrap; }
+.signal-board .board-heading .pin { background: var(--signal); }
+.signal-board .board-view {
+  aspect-ratio: 1.285;
+  overflow: clip;
+  isolation: isolate;
+  border-color: #38534b;
+  background:
+    radial-gradient(ellipse at 51% 45%, #34554a 0%, #213c33 47%, #152820 100%);
+}
+
+.signal-board .signal-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #678c78;
+  opacity: .71;
+}
+.signal-grid .signal-guide {
+  stroke: var(--signal);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: .085 .28;
+  opacity: 0;
+}
+.signal-board:not(.is-3d) .signal-guide { visibility: hidden; }
+
+.signal-board .board-trace { object-fit: contain; }
+.signal-board .processor-canvas { opacity: 0; }
+.signal-board.is-3d .processor-canvas { opacity: 1; }
+.signal-board.is-3d .board-trace { opacity: 0; }
+
+.processor-label {
+  position: absolute;
+  inset: auto auto 7.5% 6%;
+  color: #b2c8bd;
+  pointer-events: none;
+}
+
+.motion-toggle {
+  min-height: 35px;
+  padding: 3px 10px;
+  background: transparent;
+  border: 1px solid #527165;
+  color: #d2e2d9;
+  cursor: pointer;
+}
+
+.motion-toggle:hover { background: #345145; }
+.motion-toggle:active { background: #223d33; }
+.motion-toggle[aria-pressed=true] { color: #172522; background: var(--signal); border-color: var(--signal); }
+.processor-tools { display: flex; gap: 6px; }
+.signal-board .route-picker button { min-height: 40px; }
+.signal-board .route-link { padding-inline-start: 14px; }
+.signal-board .route-picker button[aria-pressed=true] {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+.signal-board .route-picker button[aria-pressed=true]:hover {
+  box-shadow: inset 0 0 0 2px #162d24;
+}
+
+.art-sweep {
+  position: absolute;
+  inset: 0 -21%;
+  visibility: hidden;
+  transform: skewX(-17deg);
+  pointer-events: none;
+  background: var(--paper);
+  border-inline-start: 3px solid var(--copper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal-board .processor-canvas { transition: opacity .44s var(--ease); }
+  .signal-board.is-3d .board-trace { transition: opacity .31s var(--ease); }
+  .signal-board .route-picker button { transition: background-color .24s var(--ease), box-shadow .24s var(--ease); }
+  .motion-toggle { transition: translate .22s var(--ease), background-color .22s var(--ease); }
+  .motion-toggle:hover { translate: 0 -2px; }
+}
+
+@media (min-width: 691px) and (max-width: 920px) {
+  .hero.signal-hero h1 { font-size: clamp(2.7rem, 6.25vw, 3.8rem); }
+  .signal-board .route-link { padding-inline-start: 7px; }
+}
+
+@media (max-width: 690px) {
+  .hero.signal-hero { grid-template-columns: minmax(0,1fr); row-gap: 23px; padding-top: 35px; }
+  .hero.signal-hero h1 { font-size: clamp(2.2rem, 11.8vw, 5.1rem); margin-block: 14px 16px; }
+  .hero.signal-hero .hero-baseline { margin-top: 0; }
+  .signal-board .board-heading, .signal-board .board-controls { min-height: 44px; padding-inline: 9px; }
+  .signal-board .board-controls { padding-block: 3px; }
+  .signal-board .route-link { padding-inline-start: 7px; }
+}
+
+@media (max-width: 350px) {
+  .signal-board .board-controls { padding-inline: 5px; }
+  .motion-toggle { padding-inline: 6px; }
+  .signal-board .board-heading { gap: 5px; font-size: .6875rem; }
+}
+

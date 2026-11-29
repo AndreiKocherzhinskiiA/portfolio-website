@@ -1,0 +1,32 @@
+---
+import { projects } from '../data/site';
+
+interface Props {
+  project: typeof projects[number];
+  decorative?: boolean;
+  priority?: boolean;
+}
+
+const { project, decorative = false, priority = false } = Astro.props;
+const isSonoraCase = project.slug === 'sonora' && !decorative;
+const dimensions: Record<string, [number, number]> = {
+  sensai: [1275, 850],
+  sonora: [480, 480],
+  mesaflow: [960, 560],
+  zappy: [960, 560],
+  'ultimate-success': [1920, 1080],
+};
+const [width, height] = isSonoraCase ? [1440, 855] : dimensions[project.slug];
+---
+<div class:list={['project-art', 'art-' + project.slug, { 'art-sonora-case': isSonoraCase }]} style={`--art-name: art-${project.slug}`}>
+  <img
+    src={`/media/${isSonoraCase ? 'sonora-app' : project.slug}.webp`}
+    alt={decorative ? '' : project.mediaLabel}
+    width={width}
+    height={height}
+    loading={decorative && !priority ? 'lazy' : 'eager'}
+    decoding={decorative && !priority ? 'async' : 'sync'}
+    fetchpriority={decorative ? (priority ? 'low' : 'auto') : 'high'}
+  />
+  {decorative && <span class="art-sweep" aria-hidden="true"></span>}
+</div>

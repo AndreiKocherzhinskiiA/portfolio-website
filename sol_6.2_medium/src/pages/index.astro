@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import SignalBoard from '../components/SignalBoard.astro';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import { experiments, projects, site, toolkit } from '../data/site';
+import '../styles/signal.css';
+---
+<Base page="home">
+  <main id="main" tabindex="-1">
+    <section class="hero signal-hero wrap" aria-labelledby="identity-heading">
+      <div class="hero-content">
+        <p class="eyebrow mono"><span class="pin" aria-hidden="true"></span> {site.role}</p>
+        <h1 id="identity-heading"><span class="intro-mask"><span data-intro-line>Andrei</span></span> <span class="intro-mask"><span data-intro-line>Kocherzhinskii<span class="period">.</span></span></span></h1>
+        <p class="hero-deck">I build local AI tools, native iOS apps and the systems that keep products running.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work"><span>View my work</span><span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link cv-link mono" href={site.resume} download>Download CV <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <SignalBoard />
+      <div class="hero-baseline mono">
+        <span><span class="locator" aria-hidden="true">⊹</span> {site.location}</span>
+        <span class="coordinates" aria-hidden="true">41.39° N &nbsp; 02.17° E</span>
+      </div>
+    </section>
+    <section id="work" class="work paper" aria-labelledby="work-heading">
+      <div class="wrap section-inner">
+        <div class="section-head">
+          <div>
+            <p class="mono section-label"><span class="pin" aria-hidden="true"></span> 2024 to 2026</p>
+            <h2 id="work-heading">Selected work<span class="period">.</span></h2>
+          </div>
+          <p>What I built, how it works, and what I learned putting it to use.</p>
+        </div>
+        <div class="project-grid">
+          {projects.map((project, index) => (
+            <article class:list={['project-card', { featured: index === 0, 'last-card': index === projects.length - 1 }]}>
+              <a class="project-link" href={`/work/${project.slug}/`}>
+                <ProjectMedia project={project} decorative priority={index === 0} />
+                <div class="project-info">
+                  <div>
+                    <p class="mono project-category">{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <p class="project-deck">{project.summary}</p>
+                  </div>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+              </a>
+            </article>
+          ))}
+          <aside class="index-note">
+            <p class="mono section-label"><span class="pin" aria-hidden="true"></span> More on GitHub</p>
+            <h3>Experiments<br />in code.</h3>
+            <p>Reinforcement learning, graphics, automation and tools in C.</p>
+            <a class="text-link mono" href="#experiments">Browse experiments <span class="arrow" aria-hidden="true">↓</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="experiments" class="experiments paper" aria-labelledby="experiments-heading">
+      <div class="wrap experiment-layout">
+        <div>
+          <h2 id="experiments-heading">Experiments</h2>
+          <a class="text-link mono" href={site.github}>GitHub profile <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="experiment-list">
+          {experiments.map((experiment) => (
+            <li><a href={experiment.href}>
+              <div><h3>{experiment.name}</h3><p>{experiment.description}</p></div>
+              <span class="mono experiment-stack">{experiment.stack}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <div class="wrap about-layout">
+        <div>
+          <p class="mono section-label"><span class="pin" aria-hidden="true"></span> About</p>
+          <h2 id="about-heading">From prototype<br />to release<span class="period">.</span></h2>
+        </div>
+        <div class="about-copy">
+          <p>I’m a Barcelona-based software engineer and co-founder of <a href={site.studio}>A&amp;A Devs</a>. I work across AI, mobile and backend engineering, with an interest in what happens when code leaves the development machine.</p>
+          <p>That has meant running a music player in Airplane Mode on an iPhone, validating NFC table sessions with physical cards and taking a Unity game through App Store review.</p>
+          <div class="education">
+            <span class="mono">Education</span>
+            <strong>Epitech Barcelona</strong>
+            <span>B.S. Computer Science · Expected 2027</span>
+          </div>
+        </div>
+        <dl class="toolkit">
+          {toolkit.map(({label, items}) => <div><dt class="mono">{label}</dt><dd>{items}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+  </main>
+</Base>
